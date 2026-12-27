@@ -39,6 +39,14 @@ sources/1 = SubResource("TileSetAtlasSource_if52y")
 [node name="Level_Random" type="Node2D" unique_id=554386296]
 script = ExtResource("1_oc1us")
 cheese_scene = ExtResource("6_5bwxm")
+allowed_keywords = Array[String](["casilla_letra", "leer_letra", "siguiente_letra", "recolectar", "if", "frente_libre"])
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1476293059]
 tile_set = SubResource("TileSet_b0bu4")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=286604548]
+visible = false
+color = Color(0, 0, 0, 1)
+
+[node name="Collectibles" parent="." unique_id=1301690940 instance=ExtResource("6_5bwxm")]
+is_cheese = false

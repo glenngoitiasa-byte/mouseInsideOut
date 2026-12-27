@@ -2,9 +2,9 @@ extends Node
 
 const SAVE_PATH: String = "user://savegame.json"
 const BACKUP_PATH: String = "user://savegame.bak"
-const SALT: String = "MouseInsideOut_2026_SecureKey!" # Semilla para hacer el checksum irrepetible
+const SALT: String = "MouseInsideOut_2026_SecureKey!" # Semilla para hacer el checksum irrepetible (se cambiara)
 
-# Estructura base de los datos de guardado
+
 # Estructura base de los datos de guardado
 var current_save: Dictionary = {
 	"history_levels_unlocked": 1,
@@ -13,7 +13,6 @@ var current_save: Dictionary = {
 	"player_stats": {
 		"total_cheeses": 0,
 		"best_scores": {},
-		# --- NUEVAS VARIABLES DE LOGROS ---
 		"achievements": [],
 		"random_wins": 0,
 		"random_s_ranks": 0,
@@ -34,7 +33,7 @@ func save_game() -> void:
 	var checksum: String = (json_data_string + SALT).sha256_text()
 	
 	var save_file_data: Dictionary = {
-		"data_string": json_data_string, # Guardamos el string puro
+		"data_string": json_data_string, # Guardar el string puro
 		"checksum": checksum
 	}
 	
@@ -81,18 +80,18 @@ func _read_save_file(path: String) -> bool:
 	if not loaded_data.has("data_string") or not loaded_data.has("checksum"): 
 		return false
 		
-	# Calculamos el hash usando el string exacto original, evitando la conversión a flotantes de Godot
+	# Calcular el hash usando el string exacto original, evitando la conversión a flotantes de Godot
 	var expected_checksum: String = (loaded_data["data_string"] + SALT).sha256_text()
 	
 	if loaded_data["checksum"] != expected_checksum:
 		print("[SAVE ERROR] Violación de Checksum. El archivo fue manipulado externamente.")
 		return false
 		
-	# Si pasa la prueba, ahora sí extraemos el diccionario
+	# Si pasa la prueba extrae el diccionario
 	var inner_json = JSON.new()
 	if inner_json.parse(loaded_data["data_string"]) == OK:
 		current_save = inner_json.data
-		# Retrocompatibilidad: Si es una partida vieja, le añadimos las nuevas llaves
+		# Retrocompatibilidad: Si es una partida vieja, se añaden las nuevas llaves
 		if not current_save.has("player_codes"):
 			current_save["player_codes"] = {}
 			

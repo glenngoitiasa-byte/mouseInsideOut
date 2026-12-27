@@ -12,7 +12,18 @@ var current_random_level_name: String = "Nivel Desconocido"
 # Modificadores activos del nivel actual
 var current_is_dark_mode: bool = false
 var current_has_password: bool = false
-var current_max_cheeses: int = 0 # Necesario para saber si recogió el 100%
+var current_max_cheeses: int = 0 
+var current_allowed_keywords: Array[String] = []
+
+var current_music_index: int = -1
+
+const MUSIC_TRACKS: Array[Dictionary] = [
+	{"name": "Pista 1 - Clásica", "path": ""}, # Luego pones "res://assets/audio/track1.ogg"
+	{"name": "Pista 2 - Tensión", "path": ""},
+	{"name": "Pista 3 - Retro", "path": ""},
+	{"name": "Pista 4 - Silencio", "path": ""}
+]
+
 
 func complete_history_level(level_num: int, cheeses_collected: int, steps: int, lines: int, crashes:int, rank: String) -> void:
 	if level_num >= SaveManager.current_save["history_levels_unlocked"]:
@@ -26,10 +37,10 @@ func complete_history_level(level_num: int, cheeses_collected: int, steps: int, 
 		"rank": rank,
 		"steps": steps,
 		"cheeses": cheeses_collected,
-		"all_cheeses": (cheeses_collected >= current_max_cheeses) # NUEVO: Marca si recogió todos
+		"all_cheeses": (cheeses_collected >= current_max_cheeses) # Marca si recogió todos
 	}
 	
-	# Al ganar/perder, crea el diccionario del intento
+	# Al ganar crea el diccionario del intento
 	var attempt_data = {
 		"tipo": "historia", # O "aleatorio" según corresponda
 		"nivel_id": str(level_num), # O la semilla si es aleatorio
@@ -37,7 +48,7 @@ func complete_history_level(level_num: int, cheeses_collected: int, steps: int, 
 		"quesos": cheeses_collected,
 		"choques": crashes,
 		"lineas": lines,
-		"victoria": true # o false si perdió
+		"victoria": true 
 	}
 	
 	var log_array = SaveManager.current_save["player_stats"]["attempts_log"]
@@ -47,13 +58,13 @@ func complete_history_level(level_num: int, cheeses_collected: int, steps: int, 
 		
 	
 	SaveManager.save_game()
-	AchievementManager.check_achievements() # Dispara la evaluación de logros
+	AchievementManager.check_achievements() # Disparar la evaluación de logros
 
 func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, crashes: int, lines: int, rank: String) -> void:
 	var level_key = "random_" + str(seed_value)
 	var stats = SaveManager.current_save["player_stats"]
 	
-	# Guardar Récord (Tu código actual...)
+	# Guardar Récord 
 	if not stats["best_scores"].has(level_key):
 		stats["best_scores"][level_key] = {"rank": rank, "best_steps": steps, "best_lines": lines,  "max_cheeses": cheeses_collected}
 	else:
@@ -62,7 +73,7 @@ func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, 
 		if lines < current_record["best_lines"]: current_record["best_lines"] = lines
 		current_record["rank"] = rank 
 		
-	# --- NUEVO: Actualizar Contadores para Logros ---
+	# Actualizar Contadores para Logros
 	stats["random_wins"] += 1
 	if rank == "S": stats["random_s_ranks"] += 1
 	
@@ -75,7 +86,7 @@ func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, 
 	if current_is_dark_mode: stats["dark_mode_wins"] += 1
 	if current_has_password: stats["password_wins"] += 1
 		
-	# Al ganar/perder, crea el diccionario del intento
+	# Al ganar crea el diccionario del intento
 	var attempt_data = {
 		"tipo": "aleatorio", # O "aleatorio" según corresponda
 		"nivel_id": GlobalState.current_random_level_name, # O la semilla si es aleatorio
@@ -83,7 +94,7 @@ func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, 
 		"quesos": cheeses_collected,
 		"choques": crashes,
 		"lineas": lines,
-		"victoria": true # o false si perdió
+		"victoria": true 
 	}
 	
 	var log_array = SaveManager.current_save["player_stats"]["attempts_log"]

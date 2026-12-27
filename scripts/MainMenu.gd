@@ -1,7 +1,7 @@
 # res://scenes/MainMenu.gd
 extends Control
 
-# Ruta a la siguiente pantalla (Mapa de Niveles)
+# Ruta a la siguiente pantalla 
 const LEVEL_MAP_SCENE: String = "res://scenes/level_map.tscn"
 const RANDOM_MENU_SCENE: String = "res://scenes/RandomLevelMenu.tscn"
 const ACHIEVEMENTS_SCENE: String = "res://scenes/interfaces/achievements_menu.tscn"
@@ -19,23 +19,23 @@ func _ready() -> void:
 	btn_stats.pressed.connect(_on_btn_stats_pressed)
 	btn_settings.pressed.connect(_on_btn_settings_pressed)
 	
-	# Enfocar automáticamente el primer botón para navegación con teclado/mando
+	# Enfocar automáticamente el primer botón para navegación con teclado
 	btn_play.grab_focus()
 
-# 1. Opción Jugar -> Transición al mapa de niveles (Pantalla 3)
+# 1.  Transición al mapa de niveles
 func _on_btn_play_pressed() -> void:
 	get_tree().change_scene_to_file(LEVEL_MAP_SCENE)
 
-# 2. Opción Creación (Placeholder para el generador aleatorio)
+# 2. Opción Creación
 func _on_btn_creation_pressed() -> void:
 	get_tree().change_scene_to_file(RANDOM_MENU_SCENE)
-# 3. Opción Logros (Placeholder para estadísticas)
+# 3. Opción Logros 
 func _on_btn_achievements_pressed() -> void:
 	get_tree().change_scene_to_file(ACHIEVEMENTS_SCENE)
 
 func _on_btn_stats_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/interfaces/stats.tscn")
-	
-# 4. Opción Configuración (Placeholder para preferencias)
+
+# 4. Opción Configuración 
 func _on_btn_settings_pressed() -> void:
-	print("[MENÚ] Configuración seleccionada (En desarrollo).")
+	get_tree().change_scene_to_file("res://scenes/configuration.tscn")

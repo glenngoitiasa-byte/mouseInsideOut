@@ -3,7 +3,7 @@ class_name CodeValidator
 extends RefCounted
 
 const GAME_COMMANDS = ["avanzar", "girar_izquierda", "girar_derecha", "leer_letra", "recolectar", "escapar"]
-const GAME_SENSORS = ["frente_libre", "izquierda_libre", "derecha_libre", "casilla_salida"]
+const GAME_SENSORS = ["frente_libre", "izquierda_libre", "derecha_libre", "casilla_salida", "casilla_letra", "leer_letra", "siguiente_letra"]
 const GD_KEYWORDS = ["if", "elif", "else", "while", "for", "in", "range", "not", "and", "or", "true", "false", "pass", "var", "func", "main", "inicio", "break", "pwd", "size"]
 
 class ValidationResult:
@@ -122,7 +122,7 @@ static func validate_code(code: String, level_number: int, custom_allowed_tokens
 			if parse_err != OK:
 				result.is_valid = false
 				result.line_number = line_num
-				# Obtenemos el error exacto de Godot ("Unexpected token", "Expected expression", etc.)
+				# Obtenemos el error exacto de Godot
 				result.error_message = "Sintaxis inválida: " + expr.get_error_text() + " (Revisa caracteres o números sueltos)."
 				return result
 
@@ -153,7 +153,6 @@ static func validate_code(code: String, level_number: int, custom_allowed_tokens
 				result.error_message = "La instrucción '" + word + "' no está permitida en este nivel."
 				return result
 
-			# --- NUEVA REGLA: Bloquear parámetros en funciones base ---
 			# Si la palabra es un comando del juego o un sensor...
 			if GAME_COMMANDS.has(word) or GAME_SENSORS.has(word):
 				# Quitamos todos los espacios de la línea original para hacer una búsqueda exacta

@@ -1,7 +1,7 @@
 extends Control
 
 @onready var vbox_logros = $ScrollBar/VBoxLogros
-# Modificado: El molde ahora es el PanelContainer completo
+
 @onready var logro_template = $ScrollBar/VBoxLogros/PanelContainer
 @onready var btn_volver = $HBoxContainer/HBoxContainer2/ButtonBack
 
@@ -33,7 +33,7 @@ func _cargar_lista_logros() -> void:
 		vbox_logros.add_child(nuevo_item)
 		nuevo_item.show()
 		
-		# Modificado: Buscar los nombres correctos según el árbol de nodos
+		# Buscar los nombres correctos según el árbol de nodos
 		var icon = nuevo_item.find_child("ColorRect", true, false)
 		var label = nuevo_item.find_child("Label", true, false)
 		

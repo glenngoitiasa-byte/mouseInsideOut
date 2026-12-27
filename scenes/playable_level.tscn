@@ -1,14 +1,19 @@
 [gd_scene format=3 uid="uid://co1iuu6uoujx4"]
 
 [ext_resource type="Script" uid="uid://cm83m0rnstxat" path="res://scripts/PlayableLevel.gd" id="1_pte0f"]
+[ext_resource type="Texture2D" uid="uid://33a1663s32vb" path="res://assets/sprites/view.png" id="2_7cjp0"]
 [ext_resource type="Script" uid="uid://c6fu0631mfvgt" path="res://scenes/levels/LevelMapData.gd" id="2_07dgv"]
 [ext_resource type="PackedScene" uid="uid://0ogquyctvt2o" path="res://scenes/mouse_character.tscn" id="2_7s1ja"]
+[ext_resource type="Texture2D" uid="uid://bdcm6clbnwrgm" path="res://assets/sprites/view-close.png" id="3_n07h1"]
 [ext_resource type="PackedScene" uid="uid://chh2cukildyjp" path="res://scenes/levels/level_random.tscn" id="4_xl6wr"]
-[ext_resource type="Texture2D" uid="uid://bfhvm2g5kl4l0" path="res://scenes/indentTab.png" id="5_07dgv"]
-[ext_resource type="Texture2D" uid="uid://csv813mj6pl85" path="res://assets/sprites/Start.png" id="6_f4dbq"]
-[ext_resource type="Texture2D" uid="uid://ce6uaujgojd8d" path="res://assets/sprites/Stop.png" id="7_usws8"]
-[ext_resource type="Texture2D" uid="uid://c4kjsgtmurkrr" path="res://assets/sprites/step.png" id="8_7cjp0"]
-[ext_resource type="Texture2D" uid="uid://bpixcp3wlfn21" path="res://assets/sprites/clear.png" id="9_n07h1"]
+[ext_resource type="Texture2D" uid="uid://bfhvm2g5kl4l0" path="res://assets/sprites/indentTab.png" id="5_07dgv"]
+[ext_resource type="Texture2D" uid="uid://k3e0qti0ayu" path="res://assets/sprites/Start.png" id="6_f4dbq"]
+[ext_resource type="Texture2D" uid="uid://cdde3o5sffi62" path="res://assets/sprites/Restart.png" id="9_7cjp0"]
+[ext_resource type="Texture2D" uid="uid://bbefwljpuia52" path="res://assets/sprites/Step.png" id="10_7cjp0"]
+[ext_resource type="Texture2D" uid="uid://b3tdyrgpqmjxv" path="res://assets/sprites/Step-back.png" id="10_n07h1"]
+[ext_resource type="Texture2D" uid="uid://dtvth4hypfrau" path="res://assets/sprites/hint.png" id="11_7cjp0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8ojw"]
 
 [node name="PlayableLevel" type="Control" unique_id=2025259810]
 layout_mode = 3
@@ -18,6 +23,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pte0f")
+icon_free_view_on = ExtResource("2_7cjp0")
+icon_free_view_off = ExtResource("3_n07h1")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1469835121]
 layout_mode = 0
@@ -33,10 +40,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="VSeparator" type="VSeparator" parent="MainHBox" unique_id=1165284445]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="LeftVBox" type="VBoxContainer" parent="MainHBox" unique_id=631611325]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 7.0
+
+[node name="HSeparator" type="HSeparator" parent="MainHBox/LeftVBox" unique_id=1308571247]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
 
 [node name="MazeArea" type="PanelContainer" parent="MainHBox/LeftVBox" unique_id=131653085]
 layout_mode = 2
@@ -52,8 +67,10 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="MainHBox/LeftVBox/MazeArea/SubViewportContainer" unique_id=813756260]
 handle_input_locally = false
-size = Vector2i(803, 515)
+size = Vector2i(792, 502)
 render_target_update_mode = 4
+
+[node name="FreeCamera" type="Camera2D" parent="MainHBox/LeftVBox/MazeArea/SubViewportContainer/SubViewport" unique_id=1570968834]
 
 [node name="Node2D" type="Node2D" parent="MainHBox/LeftVBox/MazeArea/SubViewportContainer/SubViewport" unique_id=1553148026]
 script = ExtResource("2_07dgv")
@@ -71,10 +88,19 @@ size_flags_stretch_ratio = 2.0
 [node name="ConsoleLog" type="RichTextLabel" parent="MainHBox/LeftVBox/ConsoleContainer" unique_id=733717841]
 layout_mode = 2
 
+[node name="HSeparator2" type="HSeparator" parent="MainHBox/LeftVBox" unique_id=1943986814]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="RightVBox" type="VBoxContainer" parent="MainHBox" unique_id=1413881431]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0
+
+[node name="HSeparator2" type="HSeparator" parent="MainHBox/RightVBox" unique_id=1230590311]
+modulate = Color(0.23, 0.08816667, 0, 0)
+self_modulate = Color(0.22745098, 0.08627451, 0, 1)
+layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MainHBox/RightVBox" unique_id=503912054]
 layout_mode = 2
@@ -109,6 +135,10 @@ gutters_draw_line_numbers = true
 [node name="ControlsHBox" type="HBoxContainer" parent="MainHBox/RightVBox" unique_id=686628470]
 layout_mode = 2
 
+[node name="BtnView" type="Button" parent="MainHBox/RightVBox/ControlsHBox" unique_id=2123760092]
+layout_mode = 2
+size_flags_horizontal = 8
+
 [node name="BtnExecute" type="Button" parent="MainHBox/RightVBox/ControlsHBox" unique_id=575215435]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -117,23 +147,27 @@ icon = ExtResource("6_f4dbq")
 [node name="BtnStop" type="Button" parent="MainHBox/RightVBox/ControlsHBox" unique_id=683981029]
 layout_mode = 2
 size_flags_horizontal = 3
-icon = ExtResource("7_usws8")
+icon = ExtResource("9_7cjp0")
+
+[node name="BtnStepBack" type="Button" parent="MainHBox/RightVBox/ControlsHBox" unique_id=315055241]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("10_n07h1")
 
 [node name="BtnStep" type="Button" parent="MainHBox/RightVBox/ControlsHBox" unique_id=1010322999]
 layout_mode = 2
 size_flags_horizontal = 3
-icon = ExtResource("8_7cjp0")
+icon = ExtResource("10_7cjp0")
 
-[node name="BtnClear" type="Button" parent="MainHBox/RightVBox/ControlsHBox" unique_id=1491660792]
+[node name="BtnHint" type="Button" parent="MainHBox/RightVBox/ControlsHBox" unique_id=1491660792]
 layout_mode = 2
 size_flags_horizontal = 3
-icon = ExtResource("9_n07h1")
+icon = ExtResource("11_7cjp0")
 
-[node name="SpeedLabel" type="Label" parent="MainHBox/RightVBox/ControlsHBox" unique_id=1885405509]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainHBox/RightVBox/ControlsHBox" unique_id=1924096996]
 layout_mode = 2
-text = "Vel."
 
-[node name="SpeedSlider" type="HSlider" parent="MainHBox/RightVBox/ControlsHBox" unique_id=1101507876]
+[node name="SpeedSlider" type="HSlider" parent="MainHBox/RightVBox/ControlsHBox/VBoxContainer" unique_id=1101507876]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -142,7 +176,85 @@ max_value = 3.0
 step = 0.05
 value = 1.0
 
+[node name="SpeedLabel" type="Label" parent="MainHBox/RightVBox/ControlsHBox/VBoxContainer" unique_id=1885405509]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Velocidad"
+
+[node name="HSeparator" type="HSeparator" parent="MainHBox/RightVBox" unique_id=709938935]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="MainHBox" unique_id=1153434154]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="ExitDialog" type="ConfirmationDialog" parent="." unique_id=2082860005]
 oversampling_override = 1.0
 size = Vector2i(273, 100)
 dialog_text = "¿De verdad deseas salir del nivel?"
+
+[node name="AcceptDialog" type="AcceptDialog" parent="." unique_id=710021200]
+oversampling_override = 1.0
+
+[node name="LevelGuidePopup" type="PopupPanel" parent="." unique_id=1090659839]
+oversampling_override = 1.0
+title = "Pista"
+size = Vector2i(308, 100)
+
+[node name="MarginContainer" type="MarginContainer" parent="LevelGuidePopup" unique_id=425111817]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 304.0
+offset_bottom = 96.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelGuidePopup/MarginContainer" unique_id=840106878]
+layout_mode = 2
+
+[node name="LabelTitle" type="Label" parent="LevelGuidePopup/MarginContainer/VBoxContainer" unique_id=1187047643]
+layout_mode = 2
+
+[node name="LabelBody" type="RichTextLabel" parent="LevelGuidePopup/MarginContainer/VBoxContainer" unique_id=1168750597]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="BtnClose" type="Button" parent="LevelGuidePopup/MarginContainer/VBoxContainer" unique_id=1894593619]
+layout_mode = 2
+
+[node name="ResultsPopup" type="PopupPanel" parent="." unique_id=26707262]
+oversampling_override = 1.0
+size = Vector2i(189, 100)
+theme_override_styles/panel = SubResource("StyleBoxFlat_r8ojw")
+
+[node name="MarginContainer" type="MarginContainer" parent="ResultsPopup" unique_id=644659550]
+offset_right = 189.0
+offset_bottom = 100.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ResultsPopup/MarginContainer" unique_id=716211370]
+layout_mode = 2
+
+[node name="LabelResultTitle" type="Label" parent="ResultsPopup/MarginContainer/VBoxContainer" unique_id=1615832646]
+layout_mode = 2
+
+[node name="LabelRank" type="RichTextLabel" parent="ResultsPopup/MarginContainer/VBoxContainer" unique_id=1202950655]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="LabelStats" type="RichTextLabel" parent="ResultsPopup/MarginContainer/VBoxContainer" unique_id=441694955]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ResultsPopup/MarginContainer/VBoxContainer" unique_id=1549524387]
+layout_mode = 2
+
+[node name="BtnRetry" type="Button" parent="ResultsPopup/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1904993409]
+layout_mode = 2
+text = "Reintentar"
+
+[node name="BtnContinue" type="Button" parent="ResultsPopup/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2139976767]
+layout_mode = 2
+text = "Continuar"

@@ -16,8 +16,8 @@ func _init(p_level_ref = null, p_exec_id: int = 0) -> void:
 	level_ref = p_level_ref
 	my_execution_id = p_exec_id
 
-# Comprueba si la instancia actual sigue siendo la ejecución activa
-# Verifica si la ejecución actual sigue activa y en estado RUNNING
+
+# Verifica si la ejecución actual sigue activa y en estado running
 func _is_valid_execution() -> bool:
 	return (
 		level_ref != null 
@@ -88,9 +88,21 @@ func derecha_libre() -> bool:
 	return level_ref.is_right_free()
 
 func casilla_salida() -> bool:
-	# Llama a la función que creamos en PlayableLevel_3.gd
+	# Llama a la función en PlayableLevel_3.gd
 	return level_ref.is_on_goal()
 
 func escapar() -> void:
 	# Ejecuta la acción en el sistema central
 	await level_ref.execute_action("escapar")
+
+func casilla_letra() -> bool:
+	return level_ref.is_on_letter()
+
+func leer_letra() -> String:
+	return level_ref.read_current_letter()
+
+func siguiente_letra() -> String:
+	return level_ref.get_next_target_letter()
+
+func recolectar() -> void:
+	await level_ref.execute_action("recolectar")

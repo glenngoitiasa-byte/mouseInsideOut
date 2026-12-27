@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d1njp1kpl014u"]
 
 [ext_resource type="Script" uid="uid://byv7ihx6oh7la" path="res://RandomLevelMenu.gd" id="1_pp2n8"]
+[ext_resource type="Texture2D" uid="uid://dow1d1w0sxaj2" path="res://assets/sprites/back.png" id="2_ud1gy"]
 
 [node name="RandomLevelMenu" type="Control" unique_id=1110907394]
 layout_mode = 3
@@ -20,25 +21,39 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.22745098, 0.08627451, 0, 1)
 
-[node name="TopBar" type="HBoxContainer" parent="." unique_id=1859949432]
-layout_mode = 0
-offset_right = 324.0
-offset_bottom = 40.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=999741733]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="VSeparator3" type="VSeparator" parent="TopBar" unique_id=1588772884]
+[node name="HSeparator5" type="HSeparator" parent="VBoxContainer" unique_id=744212239]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer" unique_id=1859949432]
+layout_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="VBoxContainer/TopBar" unique_id=1588772884]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[node name="BtnBack" type="Button" parent="TopBar" unique_id=1797152267]
+[node name="BtnBack" type="Button" parent="VBoxContainer/TopBar" unique_id=1797152267]
 layout_mode = 2
-text = "Volver"
+icon = ExtResource("2_ud1gy")
 
-[node name="VSeparator2" type="VSeparator" parent="TopBar" unique_id=1149708376]
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/TopBar" unique_id=1149708376]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
-[node name="LabelTitle" type="Label" parent="TopBar" unique_id=2020236933]
+[node name="LabelTitle" type="Label" parent="VBoxContainer/TopBar" unique_id=2020236933]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Creación de niveles aleatorios"
 
 [node name="CardScroll" type="ScrollContainer" parent="." unique_id=1726735811]
@@ -73,11 +88,23 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=465155300]
 layout_mode = 2
 
+[node name="VSeparator" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer" unique_id=1164823407]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="LabelName" type="Label" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer" unique_id=1565787228]
 layout_mode = 2
 text = "Nivel '' ''"
 
+[node name="VSeparator2" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer" unique_id=2048031005]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="LabelRank" type="Label" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer" unique_id=1075371893]
+layout_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer" unique_id=389060759]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="HSeparator4" type="HSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=1903755933]
@@ -88,10 +115,18 @@ layout_mode = 2
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 
+[node name="VSeparator" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxScore" unique_id=1445886181]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="LabelSteps" type="Label" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxScore" unique_id=1423964927]
 layout_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxScore" unique_id=398581044]
+
+[node name="VSeparator2" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxScore" unique_id=419115875]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
 
 [node name="HSeparator3" type="HSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=310466131]
 custom_minimum_size = Vector2(0, 10)
@@ -101,10 +136,18 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
+[node name="VSeparator2" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge" unique_id=1931053683]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="LabelLines" type="Label" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge" unique_id=86749860]
 layout_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge" unique_id=1433530339]
+
+[node name="VSeparator" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge" unique_id=291433480]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
 
 [node name="HSeparator2" type="HSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=404277965]
 custom_minimum_size = Vector2(0, 10)
@@ -114,20 +157,40 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
+[node name="VSeparator2" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge2" unique_id=1292086229]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="LabelCheeses" type="Label" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge2" unique_id=1082485865]
 layout_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge2" unique_id=306905464]
 
+[node name="VSeparator" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxBadge2" unique_id=238475825]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="HSeparator6" type="HSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=1441222692]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="LabelSeed" type="Label" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=1342223206]
+[node name="HBoxContainer2" type="HBoxContainer" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=93411266]
 layout_mode = 2
-text = "Semilla"
 
-[node name="InputSeed" type="LineEdit" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=659309141]
+[node name="VSeparator2" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer2" unique_id=709478142]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="LabelSeed" type="Label" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer2" unique_id=1342223206]
+layout_mode = 2
+text = "Semilla "
+
+[node name="InputSeed" type="LineEdit" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer2" unique_id=659309141]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSeparator" type="VSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer/HBoxContainer2" unique_id=1229460522]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="CardScroll/CardHBox/CardTemplante/VBoxContainer" unique_id=1633191313]
@@ -140,6 +203,7 @@ layout_mode = 2
 text = "Jugar"
 
 [node name="HSeparator" type="HSeparator" parent="." unique_id=2137256213]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 1.0
 offset_top = 431.0
@@ -160,6 +224,7 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="VSeparator2" type="VSeparator" parent="GeneratorSection" unique_id=1901036490]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
@@ -177,6 +242,7 @@ layout_mode = 2
 text = "+"
 
 [node name="VSeparator" type="VSeparator" parent="GeneratorSection" unique_id=968540104]
+modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 
@@ -206,10 +272,11 @@ layout_mode = 2
 text = "Algoritmo de generación"
 
 [node name="OptionSub" type="OptionButton" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=553904183]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(200, 30)
 layout_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer" unique_id=94579645]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer" unique_id=1824960764]
@@ -224,18 +291,24 @@ custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 
 [node name="VSeparator2" type="VSeparator" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer" unique_id=156390768]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer" unique_id=319571472]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="LabelSize" type="Label" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer/VBoxContainer3" unique_id=1988391223]
 layout_mode = 2
 text = "Tamaño del laberinto"
 
-[node name="OptionSize" type="OptionButton" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer/VBoxContainer3" unique_id=349335355]
-custom_minimum_size = Vector2(200, 0)
+[node name="SpinSize" type="SpinBox" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer/VBoxContainer3" unique_id=89395974]
 layout_mode = 2
+min_value = 9.0
+max_value = 31.0
+step = 2.0
+value = 17.0
+rounded = true
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="GeneratorSection/VBoxContainer3/VBoxContainer2" unique_id=1500079022]
 layout_mode = 2
@@ -247,19 +320,31 @@ layout_mode = 2
 layout_mode = 2
 text = "Cantidad de quesos"
 
-[node name="InputCheese" type="LineEdit" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/VBoxContainer" unique_id=275151501]
+[node name="SpinCheese" type="SpinBox" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/VBoxContainer" unique_id=1696774746]
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2" unique_id=757223255]
+layout_mode = 2
+
+[node name="VSeparator3" type="VSeparator" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=834385519]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="CheckDark" type="CheckBox" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=1337099733]
 layout_mode = 2
 text = "Nivel oscuro"
 
+[node name="VSeparator2" type="VSeparator" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=959022546]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="CheckPassword" type="CheckBox" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=1707260003]
 layout_mode = 2
 text = "Nivel contraseña"
+
+[node name="VSeparator4" type="VSeparator" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/HBoxContainer" unique_id=1933016904]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2" unique_id=1315905779]
 layout_mode = 2
@@ -268,5 +353,47 @@ layout_mode = 2
 layout_mode = 2
 text = "Sentencias prohibidas"
 
-[node name="OptionKeywords" type="OptionButton" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/VBoxContainer2" unique_id=1846757523]
+[node name="OptioKeywords" type="MenuButton" parent="GeneratorSection/VBoxContainer3/VBoxContainer2/HBoxContainer2/VBoxContainer2" unique_id=1180812048]
+layout_mode = 2
+text = "Elegir"
+
+[node name="VSeparator3" type="VSeparator" parent="GeneratorSection" unique_id=74001021]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="GeneratorSection" unique_id=1257596245]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+
+[node name="Label" type="Label" parent="GeneratorSection/VBoxContainer2" unique_id=655159076]
+layout_mode = 2
+text = "Música"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="GeneratorSection/VBoxContainer2" unique_id=1925204380]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+text = "Track"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="GeneratorSection/VBoxContainer2" unique_id=1639769503]
+position = Vector2(-893, -447)
+
+[node name="VSeparator4" type="VSeparator" parent="GeneratorSection" unique_id=1456398334]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(15, 0)
+custom_maximum_size = Vector2(10, -1)
+layout_mode = 2
+
+[node name="PopupPanel" type="PopupPanel" parent="." unique_id=2146301228]
+oversampling_override = 1.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PopupPanel" unique_id=1873000056]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 96.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopupPanel/MarginContainer" unique_id=593477174]
 layout_mode = 2

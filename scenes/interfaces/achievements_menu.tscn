@@ -23,17 +23,19 @@ color = Color(0.22763368, 0.08738106, 1.2032688e-08, 1)
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1520598006]
 layout_mode = 0
 offset_right = 224.0
-offset_bottom = 72.0
+offset_bottom = 65.0
 
 [node name="HSeparator" type="HSeparator" parent="HBoxContainer" unique_id=591209220]
-custom_minimum_size = Vector2(0, 10)
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="HBoxContainer" unique_id=325222407]
 layout_mode = 2
 
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer/HBoxContainer2" unique_id=1687883194]
-custom_minimum_size = Vector2(20, 0)
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 
 [node name="ButtonBack" type="Button" parent="HBoxContainer/HBoxContainer2" unique_id=1880114494]
@@ -41,7 +43,8 @@ layout_mode = 2
 text = "Volver"
 
 [node name="VSeparator3" type="VSeparator" parent="HBoxContainer/HBoxContainer2" unique_id=826783098]
-custom_minimum_size = Vector2(10, 0)
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 
 [node name="LabelAchievements" type="Label" parent="HBoxContainer/HBoxContainer2" unique_id=93721319]
@@ -52,7 +55,7 @@ text = "Logros"
 [node name="ScrollBar" type="ScrollContainer" parent="." unique_id=599195533]
 layout_mode = 0
 offset_left = 17.0
-offset_top = 75.0
+offset_top = 64.0
 offset_right = 1133.0
 offset_bottom = 631.0
 

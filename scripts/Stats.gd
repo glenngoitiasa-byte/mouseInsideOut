@@ -1,6 +1,6 @@
 extends Control
 
-@onready var btn_volver = $HBoxContainer/Volver
+@onready var btn_volver = $VBoxContainer/HBoxContainer/Volver
 @onready var graphic_canvas = $VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/Graphic
 @onready var opt_type = $VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer/OptType
 @onready var opt_level = $VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer/OptLevel
@@ -39,7 +39,7 @@ func _ready() -> void:
 	# Inicializar la interfaz en "Todos los Niveles"
 	_on_tipo_seleccionado(0)
 
-# --- LÓGICA DE MENÚS DESPLEGABLES ---
+# Menús desplegables 
 
 func _on_tipo_seleccionado(tipo_index: int) -> void:
 	opt_level.clear()
@@ -72,7 +72,7 @@ func _on_tipo_seleccionado(tipo_index: int) -> void:
 	opt_level.select(0) # Volver a "Todos" por defecto al cambiar de categoría
 	_actualizar_vista()
 
-# --- LÓGICA DE FILTROS Y UI ---
+# filtros y UI
 
 func _actualizar_vista_toggle(_toggled: bool) -> void: _actualizar_vista()
 func _actualizar_vista_index(_index: int) -> void: _actualizar_vista()

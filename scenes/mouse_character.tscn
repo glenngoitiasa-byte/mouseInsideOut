@@ -1,7 +1,22 @@
 [gd_scene format=3 uid="uid://0ogquyctvt2o"]
 
-[ext_resource type="Texture2D" uid="uid://daonqcerlylw5" path="res://assets/sprites/Mouse-East.png" id="1_cwiyn"]
 [ext_resource type="Script" uid="uid://uo7rdqii2vv3" path="res://scripts/MouseCharacter.gd" id="1_f3ob8"]
+[ext_resource type="Texture2D" uid="uid://87lrhyfxxqbh" path="res://assets/sprites/mouseAnimation/Mouse-East-Player1.png" id="3_w8rd5"]
+[ext_resource type="Texture2D" uid="uid://pu2nukdsno8x" path="res://assets/sprites/mouseAnimation/Mouse-East-Player2.png" id="4_2avk0"]
+[ext_resource type="Texture2D" uid="uid://km0duel04ea3" path="res://assets/sprites/mouseAnimation/Mouse-East-Player3.png" id="5_kpx3t"]
+[ext_resource type="Texture2D" uid="uid://chhdrqv6p7shm" path="res://assets/sprites/mouseAnimation/Mouse-East-Player4.png" id="6_5xnek"]
+[ext_resource type="Texture2D" uid="uid://5aadtxagr62p" path="res://assets/sprites/mouseAnimation/Mouse-East-Player5.png" id="7_ogutq"]
+[ext_resource type="Texture2D" uid="uid://bayo47mbhutny" path="res://assets/sprites/mouseAnimation/Mouse-East-Player6.png" id="7_w8rd5"]
+[ext_resource type="Texture2D" uid="uid://cyf6j5meg8svh" path="res://assets/sprites/mouseAnimation/Mouse-East-Player7.png" id="8_4smxr"]
+[ext_resource type="Texture2D" uid="uid://d15328wtl4xbq" path="res://assets/sprites/mouseAnimation/Mouse-East-Player8.png" id="9_xyd1d"]
+[ext_resource type="Texture2D" uid="uid://c1dd2ih7srbki" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player1.png" id="10_iy768"]
+[ext_resource type="Texture2D" uid="uid://ibc503iee5pc" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player2.png" id="11_vk5hr"]
+[ext_resource type="Texture2D" uid="uid://cd5ot42jgjeoh" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player3.png" id="12_2vxne"]
+[ext_resource type="Texture2D" uid="uid://dx7hjrowf512" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player4.png" id="13_ykfgk"]
+[ext_resource type="Texture2D" uid="uid://duhn1fk68b0wn" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player5.png" id="14_jj7fn"]
+[ext_resource type="Texture2D" uid="uid://b17tyidpvwf4j" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player6.png" id="15_a5h05"]
+[ext_resource type="Texture2D" uid="uid://brcgesot6cxfi" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player7.png" id="16_wdmju"]
+[ext_resource type="Texture2D" uid="uid://cmotktimgjgxe" path="res://assets/sprites/mouseAnimation/Mouse-Nort-Player8.png" id="17_0hkjm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hfxjt"]
 size = Vector2(14, 14)
@@ -17,15 +32,88 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_wehc4"]
+animations = [{
+"frames": [{
+"duration": 0.4,
+"texture": ExtResource("3_w8rd5")
+}, {
+"duration": 0.4,
+"texture": ExtResource("4_2avk0")
+}, {
+"duration": 0.4,
+"texture": ExtResource("5_kpx3t")
+}, {
+"duration": 0.4,
+"texture": ExtResource("6_5xnek")
+}, {
+"duration": 0.4,
+"texture": ExtResource("7_ogutq")
+}, {
+"duration": 0.4,
+"texture": ExtResource("7_w8rd5")
+}, {
+"duration": 0.4,
+"texture": ExtResource("8_4smxr")
+}, {
+"duration": 0.4,
+"texture": ExtResource("9_xyd1d")
+}],
+"loop": 1,
+"name": &"east_west_animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_w8rd5")
+}],
+"loop": 1,
+"name": &"idle_x",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_iy768")
+}],
+"loop": 1,
+"name": &"idle_y",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.4,
+"texture": ExtResource("10_iy768")
+}, {
+"duration": 0.4,
+"texture": ExtResource("11_vk5hr")
+}, {
+"duration": 0.4,
+"texture": ExtResource("12_2vxne")
+}, {
+"duration": 0.4,
+"texture": ExtResource("13_ykfgk")
+}, {
+"duration": 0.4,
+"texture": ExtResource("14_jj7fn")
+}, {
+"duration": 0.4,
+"texture": ExtResource("15_a5h05")
+}, {
+"duration": 0.4,
+"texture": ExtResource("16_wdmju")
+}, {
+"duration": 0.4,
+"texture": ExtResource("17_0hkjm")
+}],
+"loop": 1,
+"name": &"north_south_animation",
+"speed": 5.0
+}]
+
 [node name="MouseCharacter" type="Node2D" unique_id=1475647868]
 script = ExtResource("1_f3ob8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=367603619]
 shape = SubResource("RectangleShape2D_hfxjt")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1638452380]
-rotation = -1.5707964
-texture = ExtResource("1_cwiyn")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=807471237]
 
@@ -33,3 +121,7 @@ texture = ExtResource("1_cwiyn")
 
 [node name="PointLight2D2" type="PointLight2D" parent="." unique_id=2015311847]
 texture = SubResource("GradientTexture2D_wehc4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=791504045]
+sprite_frames = SubResource("SpriteFrames_wehc4")
+animation = &"east_west_animation"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://rnirhffkjlyh"]
 
 [ext_resource type="Script" uid="uid://bw5cjdpkf42kf" path="res://scripts/Stats.gd" id="1_8vf1k"]
+[ext_resource type="Texture2D" uid="uid://dow1d1w0sxaj2" path="res://assets/sprites/back.png" id="2_tgauv"]
 
 [node name="Stats" type="Control" unique_id=966204825]
 layout_mode = 3
@@ -21,19 +22,33 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.22763368, 0.08738106, 1.2032688e-08, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=789339154]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2122610598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Volver" type="Button" parent="HBoxContainer" unique_id=598969463]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=697677908]
 layout_mode = 2
-text = "Volver"
 
-[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=215207814]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=789339154]
 layout_mode = 2
 
-[node name="TitleLbl" type="Label" parent="HBoxContainer" unique_id=87638972]
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1479703558]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="Volver" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=598969463]
+layout_mode = 2
+icon = ExtResource("2_tgauv")
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=215207814]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="TitleLbl" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=87638972]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Estadísticas"
@@ -59,30 +74,67 @@ custom_minimum_size = Vector2(1100, 520)
 custom_maximum_size = Vector2(-1, 520)
 layout_mode = 2
 
+[node name="HSeparator" type="HSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer" unique_id=163172905]
+layout_mode = 2
+
 [node name="HBoxButtonContainer" type="HBoxContainer" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer" unique_id=477778590]
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=2088332807]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="OptType" type="OptionButton" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=814219138]
 layout_mode = 2
 
+[node name="VSeparator3" type="VSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=72093475]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="OptLevel" type="OptionButton" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1613472153]
+layout_mode = 2
+
+[node name="VSeparator4" type="VSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1852599590]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="CheckBoxSteps" type="CheckBox" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=2056437607]
 layout_mode = 2
 text = "Pasos"
 
+[node name="VSeparator5" type="VSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1127149301]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="CheckBoxCheeses" type="CheckBox" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1096701142]
 layout_mode = 2
 text = "Quesos"
+
+[node name="VSeparator6" type="VSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=783936061]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
 
 [node name="CheckBoxLines" type="CheckBox" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1485577866]
 layout_mode = 2
 text = "Líneas"
 
+[node name="VSeparator7" type="VSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1261070295]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="CheckBoxCrashes" type="CheckBox" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1820011277]
 layout_mode = 2
 text = "Choques"
 
+[node name="VSeparator8" type="VSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=168772391]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
 [node name="LblVictories" type="Label" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=1290549802]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer" unique_id=6532606]
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="VScrollBar/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1086241515]
 layout_mode = 2
