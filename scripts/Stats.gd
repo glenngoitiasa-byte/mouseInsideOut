@@ -9,6 +9,8 @@ extends Control
 @onready var chk_lines = $VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer/CheckBoxLines
 @onready var chk_crashes = $VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer/CheckBoxCrashes
 @onready var lbl_victories = $VScrollBar/VBoxContainer/PanelContainer/VBoxContainer/HBoxButtonContainer/LblVictories
+@onready var opt_attempt: OptionButton = $VScrollBar/VBoxContainer/HBoxContainer/VBoxContainer/OptAttempt
+@onready var code_viewer: CodeEdit = $VScrollBar/VBoxContainer/HBoxContainer/CodeViewer
 
 var historial_completo: Array = []
 var historial_filtrado: Array = []
@@ -23,6 +25,9 @@ func _ready() -> void:
 	opt_type.add_item("Todos los Niveles", 0)
 	opt_type.add_item("Solo Historia", 1)
 	opt_type.add_item("Solo Aleatorios", 2)
+	
+	opt_attempt.item_selected.connect(_on_attempt_selected)
+	code_viewer.editable = false
 	
 	# 2. Conectar señales
 	btn_volver.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
@@ -98,6 +103,7 @@ func _actualizar_vista() -> void:
 	
 	# 3. Mandar a redibujar la gráfica
 	graphic_canvas.queue_redraw()
+	_actualizar_selector_codigos()
 
 func _filtrar_datos() -> void:
 	historial_filtrado.clear()
@@ -208,3 +214,33 @@ func _dibujar_linea(llave_dato: String, color: Color, rect_size: Vector2, max_va
 	graphic_canvas.draw_polyline(puntos, color, 2.0, true)
 	for p in puntos:
 		graphic_canvas.draw_circle(p, 3.0, color)
+
+func _actualizar_selector_codigos() -> void:
+	opt_attempt.clear()
+	code_viewer.text = ""
+	
+	var intentos_ganadores: int = 0
+	for i in range(historial_filtrado.size()):
+		var intento: Dictionary = historial_filtrado[i]
+		if not intento.get("victoria", false):
+			continue
+			
+		var codigo: String = str(intento.get("codigo", ""))
+		var etiqueta: String = "Intento #" + str(i + 1) + " | Pasos: " + str(intento.get("pasos", 0)) + " | Líneas: " + str(intento.get("lineas", 0))
+		opt_attempt.add_item(etiqueta)
+		opt_attempt.set_item_metadata(opt_attempt.get_item_count() - 1, codigo)
+		intentos_ganadores += 1
+		
+	if intentos_ganadores == 0:
+		opt_attempt.disabled = true
+		code_viewer.text = "# No hay códigos ganadores registrados para este filtro."
+	else:
+		opt_attempt.disabled = false
+		opt_attempt.select(intentos_ganadores - 1) # Mostrar el más reciente por defecto
+		_on_attempt_selected(intentos_ganadores - 1)
+
+func _on_attempt_selected(index: int) -> void:
+	if index < 0 or index >= opt_attempt.get_item_count():
+		return
+	var codigo: String = str(opt_attempt.get_item_metadata(index))
+	code_viewer.text = codigo if not codigo.is_empty() else "# Este intento se guardó antes de registrar códigos."

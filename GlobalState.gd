@@ -38,6 +38,7 @@ func complete_history_level(level_num: int, cheeses_collected: int, steps: int, 
 		"steps": steps,
 		"cheeses": cheeses_collected,
 		"all_cheeses": (cheeses_collected >= current_max_cheeses) # Marca si recogió todos
+		
 	}
 	
 	# Al ganar crea el diccionario del intento
@@ -48,8 +49,8 @@ func complete_history_level(level_num: int, cheeses_collected: int, steps: int, 
 		"quesos": cheeses_collected,
 		"choques": crashes,
 		"lineas": lines,
-		"victoria": true 
-		
+		"victoria": true,
+		"codigo": winning_code
 	}
 	
 	var log_array = SaveManager.current_save["player_stats"]["attempts_log"]
@@ -95,11 +96,12 @@ func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, 
 		"quesos": cheeses_collected,
 		"choques": crashes,
 		"lineas": lines,
-		"victoria": true 
-		
+		"victoria": true,
+		"codigo": winning_code
 	}
 	
 	var log_array = SaveManager.current_save["player_stats"]["attempts_log"]
+	print("[DEBUG] Código recibido: ", winning_code)
 	log_array.append(attempt_data)
 	if log_array.size() > 50:
 		log_array.pop_front()

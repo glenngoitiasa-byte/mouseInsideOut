@@ -816,11 +816,7 @@ func _check_win_condition(mouse_grid_pos: Vector2i) -> void:
 				
 		level_state = "VICTORY"
 		
-				# Modo Historia
-		GlobalState.complete_history_level(current_level_number, run_cheeses, step_count, active_lines, collision_count, rank, code_editor.text)
 
-		# Modo Aleatorio
-		GlobalState.complete_random_level(GlobalState.current_seed, run_cheeses, step_count, collision_count, active_lines, rank, code_editor.text)
 		
 		_reset_execution_state()
 		_save_current_level_codes_to_disk()
@@ -852,8 +848,9 @@ func _check_win_condition(mouse_grid_pos: Vector2i) -> void:
 				ideal_s,
 				collision_count
 			)
+			#modo historia
 			append_console("[VICTORIA] Rango obtenido: " + rank)
-			GlobalState.complete_history_level(current_level_number, run_cheeses, step_count, active_lines, collision_count, rank)
+			GlobalState.complete_history_level(current_level_number, run_cheeses, step_count, active_lines, collision_count, rank, code_editor.text)
 			append_console("[SISTEMA] Progreso de historia guardado.")
 		else:
 			# --- MODO ALEATORIO ---
@@ -868,8 +865,9 @@ func _check_win_condition(mouse_grid_pos: Vector2i) -> void:
 			
 			append_console("[VICTORIA] Rango aleatorio obtenido: " + rank)
 			
+			#modo random
 			# ¡Llamada directa al guardado de récords aleatorios!
-			GlobalState.complete_random_level(GlobalState.current_seed, run_cheeses, step_count, collision_count, active_lines, rank)
+			GlobalState.complete_random_level(GlobalState.current_seed, run_cheeses, step_count, collision_count, active_lines, rank, code_editor.text)
 			append_console("[SISTEMA] Récords de nivel aleatorio guardados en disco.")
 
 		_show_results_popup(rank, active_lines, run_cheeses, max_c)
