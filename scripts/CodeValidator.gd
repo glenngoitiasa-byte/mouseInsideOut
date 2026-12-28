@@ -3,7 +3,7 @@ class_name CodeValidator
 extends RefCounted
 
 const GAME_COMMANDS = ["avanzar", "girar_izquierda", "girar_derecha", "leer_letra", "recolectar", "escapar"]
-const GAME_SENSORS = ["frente_libre", "izquierda_libre", "derecha_libre", "casilla_salida", "casilla_letra", "leer_letra", "siguiente_letra"]
+const GAME_SENSORS = ["frente_libre", "izquierda_libre", "derecha_libre", "casilla_salida", "casilla_letra", "siguiente_letra"]
 const GD_KEYWORDS = ["if", "elif", "else", "while", "for", "in", "range", "not", "and", "or", "true", "false", "pass", "var", "func", "main", "inicio", "break", "pwd", "size"]
 
 class ValidationResult:

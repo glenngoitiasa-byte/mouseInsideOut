@@ -25,7 +25,7 @@ const MUSIC_TRACKS: Array[Dictionary] = [
 ]
 
 
-func complete_history_level(level_num: int, cheeses_collected: int, steps: int, lines: int, crashes:int, rank: String) -> void:
+func complete_history_level(level_num: int, cheeses_collected: int, steps: int, lines: int, crashes:int, rank: String, winning_code: String = "") -> void:
 	if level_num >= SaveManager.current_save["history_levels_unlocked"]:
 		SaveManager.current_save["history_levels_unlocked"] = level_num + 1
 		
@@ -49,6 +49,7 @@ func complete_history_level(level_num: int, cheeses_collected: int, steps: int, 
 		"choques": crashes,
 		"lineas": lines,
 		"victoria": true 
+		
 	}
 	
 	var log_array = SaveManager.current_save["player_stats"]["attempts_log"]
@@ -60,7 +61,7 @@ func complete_history_level(level_num: int, cheeses_collected: int, steps: int, 
 	SaveManager.save_game()
 	AchievementManager.check_achievements() # Disparar la evaluación de logros
 
-func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, crashes: int, lines: int, rank: String) -> void:
+func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, crashes: int, lines: int, rank: String, winning_code: String = "") -> void:
 	var level_key = "random_" + str(seed_value)
 	var stats = SaveManager.current_save["player_stats"]
 	
@@ -95,6 +96,7 @@ func complete_random_level(seed_value: int, cheeses_collected: int, steps: int, 
 		"choques": crashes,
 		"lineas": lines,
 		"victoria": true 
+		
 	}
 	
 	var log_array = SaveManager.current_save["player_stats"]["attempts_log"]

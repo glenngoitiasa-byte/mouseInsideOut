@@ -5,6 +5,7 @@ extends Control
 const LEVEL_MAP_SCENE: String = "res://scenes/level_map.tscn"
 const RANDOM_MENU_SCENE: String = "res://scenes/RandomLevelMenu.tscn"
 const ACHIEVEMENTS_SCENE: String = "res://scenes/interfaces/achievements_menu.tscn"
+const LEVEL_CHOOSE_SCENE: String = "res://scenes/level_menu.tscn"
 
 @onready var btn_play: Button = $CenterContainer/VBoxContainer/BtnPlay
 @onready var btn_creation: Button = $CenterContainer/VBoxContainer/BtnCreation
@@ -24,7 +25,7 @@ func _ready() -> void:
 
 # 1.  Transición al mapa de niveles
 func _on_btn_play_pressed() -> void:
-	get_tree().change_scene_to_file(LEVEL_MAP_SCENE)
+	get_tree().change_scene_to_file(LEVEL_CHOOSE_SCENE)
 
 # 2. Opción Creación
 func _on_btn_creation_pressed() -> void:

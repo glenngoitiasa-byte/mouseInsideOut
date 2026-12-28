@@ -47,6 +47,22 @@ const MAX_CONSOLE_LINES: int = 150
 @onready var btn_retry_level: Button = $ResultsPopup/MarginContainer/VBoxContainer/HBoxContainer/BtnRetryLevel
 @onready var btn_next_level: Button = $ResultsPopup/MarginContainer/VBoxContainer/HBoxContainer/BtnNextOrMap
 
+@onready var btn_answer: Button = $MainHBox/RightVBox/HBoxContainer/answer
+@onready var btn_clear: Button = $MainHBox/RightVBox/HBoxContainer/Clear
+@onready var answer_dialog: ConfirmationDialog = $ConfirmationDialog
+@onready var clear_dialog: ConfirmationDialog = $ConfirmationDialog2
+
+var is_showing_answer: bool = false
+
+# Código óptimo por nivel de historia
+const LEVEL_OPTIMAL_CODES: Dictionary = {
+	1: "avanzar()\navanzar()\navanzar()\ngirar_derecha()\navanzar()\navanzar()\ngirar_derecha()\navanzar()\navanzar()\navanzar()\ngirar_izquierda()\navanzar()\navanzar()\ngirar_izquierda()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\ngirar_derecha()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\nif casilla_salida():\n\tescapar()",
+	2: "avanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\ngirar_derecha()\navanzar()\navanzar()\ngirar_derecha()\navanzar()\navanzar()\navanzar()\ngirar_izquierda()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\ngirar_izquierda()\navanzar()\navanzar()\navanzar()\ngirar_derecha()\navanzar()\navanzar()\ngirar_derecha()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\navanzar()\nif casilla_salida():\n\tescapar()",
+	3: "while frente_libre():\n\tavanzar()\n\tif casilla_salida():\n\t\tescapar()\n\tif derecha_libre():\n\t\tgirar_derecha()\n\tif izquierda_libre():\n\t\tgirar_izquierda()",
+	4: "func inicio():\n\tbuscarMOUS()\n\tsalir()\n\nfunc salir():\n\tgirar_derecha()\n\twhile frente_libre():\n\t\tavanzar()\n\t\tif casilla_salida():\n\t\t\tescapar()\n\t\tif not frente_libre():\n\t\t\trecolectar()\n\t\t\tgirar_derecha()\n\t\t\tgirar_derecha()\n\nfunc buscarMOUS():\n\tvar i = 0\n\tvar e = 0\n\twhile frente_libre():\n\t\tavanzar()\n\t\tif izquierda_libre() and not frente_libre():\n\t\t\tgirar_izquierda()\n\t\tif derecha_libre() and not frente_libre():\n\t\t\tgirar_derecha()\n\t\tif not derecha_libre() and not izquierda_libre() and not frente_libre():\n\t\t\trecolectar()\n\t\t\tgirar_izquierda()\n\t\t\tgirar_izquierda()\n\t\tif izquierda_libre() and frente_libre() and not derecha_libre():\n\t\t\ti = i+1\n\t\t\tif i == 8:\n\t\t\t\tgirar_izquierda()\n\t\t\t\ti = 0\n\t\tif izquierda_libre() and frente_libre() and derecha_libre():\n\t\t\te = e+1\n\t\t\tif e == 4:\n\t\t\t\tbreak",
+	5: ""
+}
+
 # Sistema de guardado en caché de las pestañas
 # Identificador único de nivel para la memoria de pestañas
 var level_key: String = ""
@@ -137,6 +153,17 @@ const LEVEL_GUIDES: Dictionary = {
 
 
 func _ready() -> void:
+	if btn_answer != null:
+		btn_answer.pressed.connect(_on_btn_answer_pressed)
+		# Ocultar o desactivar en modo aleatorio si no hay solución fija
+		btn_answer.visible = not GlobalState.is_random_mode
+	if btn_clear != null:
+		btn_clear.pressed.connect(_on_btn_clear_pressed)
+	if answer_dialog != null:
+		answer_dialog.confirmed.connect(_on_answer_confirmed)
+	if clear_dialog != null:
+		clear_dialog.confirmed.connect(_on_clear_confirmed)
+		
 	if mouse_character != null:
 		mouse_camera = mouse_character.find_child("Camera2D", true, false) as Camera2D
 		if mouse_camera != null:
@@ -243,6 +270,9 @@ func _ready() -> void:
 
 # Guarda el borrador actual en la memoria del disco para este nivel específico
 func _save_current_level_codes_to_disk() -> void:
+	if is_showing_answer:
+		return
+	
 	# Actualizar la pestaña actual en memoria
 	saved_codes[current_tab_index] = code_editor.text
 	
@@ -257,10 +287,13 @@ func _save_current_level_codes_to_disk() -> void:
 # Mantener la RAM (saved_codes) actualizada mientras el jugador teclea
 
 func _on_code_edit_text_changed() -> void:
+	if is_showing_answer:
+		return
 	saved_codes[current_tab_index] = code_editor.text
 	_apply_dynamic_colors()
+	
 func _switch_tab(new_index: int) -> void:
-	if current_tab_index == new_index:
+	if current_tab_index == new_index or is_showing_answer:
 		return
 
 	# Guardar progreso en disco antes de cambiar de pestaña
@@ -693,10 +726,11 @@ func _compile_and_run(raw_code: String) -> void:
 	if is_executing and level_state == "RUNNING" and sandbox_instance.my_execution_id == current_execution_id:
 		append_console("[FIN] Código completado sin alcanzar la meta.")
 	_reset_execution_state()
+
 func _reset_execution_state() -> void:
 	current_execution_id += 1
 	is_executing = false
-	code_editor.editable = true
+	code_editor.editable = not is_showing_answer
 	
 	# Restaurar variables de depuración
 	is_paused = false
@@ -731,8 +765,17 @@ func _on_btn_step_pressed() -> void:
 
 func _on_btn_stop_pressed() -> void:
 	if is_executing:
+		_set_editor_copy_blocked(false)
 		_reset_execution_state()
 		append_console("[AVISO] Ejecución detenida por el usuario.")
+		
+	if is_showing_answer:
+		is_showing_answer = false
+		code_editor.text = saved_codes[current_tab_index]
+		code_editor.editable = true
+		_apply_dynamic_colors()
+		append_console("[SISTEMA] Vista de solución cerrada. Tu código ha sido restaurado.")
+		
 	_reset_to_entrance()
 
 func _open_level_guide() -> void:
@@ -755,6 +798,16 @@ func _on_btn_hint_pressed() -> void:
 func _check_win_condition(mouse_grid_pos: Vector2i) -> void:
 	if mouse_grid_pos == GOAL_CELL:
 		
+		# Si está en modo demostración (Answer), no cuenta como victoria
+		if is_showing_answer:
+			level_state = "DEMO_COMPLETED"
+			_reset_execution_state()
+			append_console("-------------------------------------------")
+			append_console("[DEMO] Solución óptima completada (no cuenta como victoria).")
+			append_console("[DEMO] Presiona Detener para volver a tu código y resolver el nivel.")
+			append_console("-------------------------------------------")
+			return
+		
 		# Verificar si el nivel requiere contraseña
 		if current_map_node != null and "target_password" in current_map_node and not current_map_node.target_password.is_empty():
 			if password_collected != current_map_node.target_password:
@@ -762,6 +815,13 @@ func _check_win_condition(mouse_grid_pos: Vector2i) -> void:
 				return
 				
 		level_state = "VICTORY"
+		
+				# Modo Historia
+		GlobalState.complete_history_level(current_level_number, run_cheeses, step_count, active_lines, collision_count, rank, code_editor.text)
+
+		# Modo Aleatorio
+		GlobalState.complete_random_level(GlobalState.current_seed, run_cheeses, step_count, collision_count, active_lines, rank, code_editor.text)
+		
 		_reset_execution_state()
 		_save_current_level_codes_to_disk()
 
@@ -1165,3 +1225,49 @@ func _make_initial_snapshot() -> Dictionary:
 		"line_idx": -1,
 		"level_state": "RUNNING"
 	}
+
+func _on_btn_answer_pressed() -> void:
+	if is_executing or is_showing_answer:
+		return
+	if not LEVEL_OPTIMAL_CODES.has(current_level_number) or LEVEL_OPTIMAL_CODES[current_level_number].strip_edges().is_empty():
+		append_console("[AVISO] No hay una solución óptima disponible para este nivel.")
+		return
+		
+	answer_dialog.dialog_text = "¿Mostrar el código óptimo? El editor quedará bloqueado hasta que presiones Detener."
+	answer_dialog.popup_centered()
+
+func _on_answer_confirmed() -> void:
+	# Guardar primero el código actual del jugador para no perderlo
+	_save_current_level_codes_to_disk()
+	_set_editor_copy_blocked(true)
+	is_showing_answer = true
+	code_editor.text = LEVEL_OPTIMAL_CODES[current_level_number]
+	code_editor.editable = false
+	_apply_dynamic_colors()
+	append_console("[SOLUCIÓN] Código óptimo cargado. Puedes ejecutarlo; presiona Detener para volver a tu código.")
+
+func _on_btn_clear_pressed() -> void:
+	if is_executing or is_showing_answer:
+		return
+	if code_editor.text.strip_edges().is_empty():
+		return
+		
+	clear_dialog.dialog_text = "¿Seguro que quieres borrar todo el código de esta pestaña?"
+	clear_dialog.popup_centered()
+
+func _on_clear_confirmed() -> void:
+	clear_executing_line_highlight()
+	code_editor.text = ""
+	saved_codes[current_tab_index] = ""
+	_save_current_level_codes_to_disk()
+	_apply_dynamic_colors()
+	append_console("[SISTEMA] Editor limpiado.")
+
+func _set_editor_copy_blocked(blocked: bool) -> void:
+	if code_editor == null:
+		return
+	if blocked:
+		code_editor.deselect()
+	code_editor.selecting_enabled = not blocked
+	code_editor.context_menu_enabled = not blocked
+	code_editor.shortcut_keys_enabled = not blocked

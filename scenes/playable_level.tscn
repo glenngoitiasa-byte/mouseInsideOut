@@ -8,7 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://chh2cukildyjp" path="res://scenes/levels/level_random.tscn" id="4_xl6wr"]
 [ext_resource type="Texture2D" uid="uid://bfhvm2g5kl4l0" path="res://assets/sprites/indentTab.png" id="5_07dgv"]
 [ext_resource type="Texture2D" uid="uid://k3e0qti0ayu" path="res://assets/sprites/Start.png" id="6_f4dbq"]
+[ext_resource type="Texture2D" uid="uid://cb3o1n3emdrqw" path="res://assets/sprites/clear.png" id="7_vmorf"]
+[ext_resource type="Texture2D" uid="uid://bsy1xt5vw6nmh" path="res://assets/sprites/hint2.png" id="8_af07b"]
 [ext_resource type="Texture2D" uid="uid://cdde3o5sffi62" path="res://assets/sprites/Restart.png" id="9_7cjp0"]
+[ext_resource type="Texture2D" uid="uid://dqf5g5t7piact" path="res://assets/sprites/back-right.png" id="9_mew3k"]
 [ext_resource type="Texture2D" uid="uid://bbefwljpuia52" path="res://assets/sprites/Step.png" id="10_7cjp0"]
 [ext_resource type="Texture2D" uid="uid://b3tdyrgpqmjxv" path="res://assets/sprites/Step-back.png" id="10_n07h1"]
 [ext_resource type="Texture2D" uid="uid://dtvth4hypfrau" path="res://assets/sprites/hint.png" id="11_7cjp0"]
@@ -121,10 +124,17 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
 
+[node name="Clear" type="Button" parent="MainHBox/RightVBox/HBoxContainer" unique_id=1962467452]
+layout_mode = 2
+icon = ExtResource("7_vmorf")
+
+[node name="answer" type="Button" parent="MainHBox/RightVBox/HBoxContainer" unique_id=1268227348]
+layout_mode = 2
+icon = ExtResource("8_af07b")
+
 [node name="Exit" type="Button" parent="MainHBox/RightVBox/HBoxContainer" unique_id=350980996]
 layout_mode = 2
-size_flags_horizontal = 3
-text = "Exit"
+icon = ExtResource("9_mew3k")
 
 [node name="CodeEditor" type="CodeEdit" parent="MainHBox/RightVBox" unique_id=526105294]
 layout_mode = 2
@@ -258,3 +268,7 @@ text = "Reintentar"
 [node name="BtnContinue" type="Button" parent="ResultsPopup/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2139976767]
 layout_mode = 2
 text = "Continuar"
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=1036073701]
+
+[node name="ConfirmationDialog2" type="ConfirmationDialog" parent="." unique_id=93164824]

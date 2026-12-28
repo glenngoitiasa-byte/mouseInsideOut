@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://0hh4k32qsq27"]
+
+[ext_resource type="Script" uid="uid://dh83pedhu7yj0" path="res://level_menu.gd" id="1_yl4fo"]
+
+[node name="Control" type="Control" unique_id=1019790916]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yl4fo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=870948429]
+layout_mode = 0
+offset_right = 1155.0
+offset_bottom = 650.0
+color = Color(0.22745098, 0.08627451, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1187568172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=785571852]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=1523895571]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/HBoxContainer2" unique_id=982648376]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="HBoxContainer/HBoxContainer2" unique_id=1719026130]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+theme_override_font_sizes/font_size = 44
+text = "Historia"
+
+[node name="VBoxContainer" type="HBoxContainer" parent="HBoxContainer/HBoxContainer2" unique_id=305147902]
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="HBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1304844572]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+theme_override_font_sizes/font_size = 44
+text = "Generación"
+
+[node name="Button2" type="Button" parent="HBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1634627443]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
+theme_override_font_sizes/font_size = 44
+text = "Creación"
+
+[node name="HSeparator2" type="HSeparator" parent="HBoxContainer/HBoxContainer2" unique_id=249126169]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer" unique_id=883993557]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=2078547270]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 209.0
+offset_right = 793.0
+offset_bottom = 232.0
+text = "Juega la historia principal y aprende a programar el ratón"
+
+[node name="Label2" type="Label" parent="." unique_id=17982784]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 513.0
+offset_right = 533.0
+offset_bottom = 536.0
+text = "Genera laberintos únicos con metodos de generación de nivel"
+
+[node name="Label4" type="Label" parent="." unique_id=526304913]
+layout_mode = 0
+offset_left = 614.0
+offset_top = 512.0
+offset_right = 1071.0
+offset_bottom = 535.0
+text = "Crea tus propios puzzles, genera una semilla y compartelos"
